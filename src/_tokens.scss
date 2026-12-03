@@ -1,0 +1,78 @@
+// White Story design tokens: the CSS custom properties (--mw-*) every component reads.
+// Contrast ratios are against --mw-color-bg (#F7F3EE).
+
+:root {
+  // ---------- Colour ----------
+  --mw-color-bg: #F7F3EE;            // warm off-white
+  --mw-color-bg-alt: #EFE8DF;        // alternate sections
+  --mw-color-surface: #FFFFFF;       // form fields, cards
+  --mw-color-ink: #1E1B18;           // text — 15.5:1
+  --mw-color-ink-muted: #5A524A;     // secondary text — 6.9:1
+  --mw-color-accent: #A88B6A;        // DECORATIVE ONLY (2.9:1) — lines, icons, progress bar
+  --mw-color-accent-strong: #7A6347; // button backgrounds (off-white text on it: 5.13:1)
+  --mw-color-accent-text: #7A6347;   // gold TEXT on light bg — 5.13:1 (dark sections override)
+  --mw-color-on-accent: #F7F3EE;     // text on gold buttons
+  --mw-color-on-dark: #F7F3EE;       // text on dark sections / photos
+  --mw-color-line: #DCD3C8;          // decorative dividers (1.34:1, not for inputs)
+  --mw-color-line-strong: #8F8478;   // form field borders — 3.31:1 (WCAG 1.4.11)
+  --mw-color-focus: #7A6347;         // focus ring — 5.13:1
+  --mw-color-error: #A3382F;         // 6.01:1
+  --mw-color-success: #3E6B45;       // 5.6:1
+
+  // ---------- Typography ----------
+  --mw-font-display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --mw-font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mw-font-script: 'Great Vibes', cursive;
+
+  // Fluid sizes: clamp(min, preferred, max) — grows smoothly from phone to desktop
+  --mw-text-xs: 0.75rem;                                      // 12px  labels, eyebrows
+  --mw-text-sm: 0.875rem;                                     // 14px
+  --mw-text-base: 1rem;                                       // 16px  body
+  --mw-text-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);      // 17–20px  lead text
+  --mw-text-xl: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);    // 22–28px  card titles
+  --mw-text-2xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);     // 28–40px
+  --mw-text-3xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);    // 34–52px  section headings
+  --mw-text-display: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);    // 44–88px  hero headline
+
+  --mw-weight-body: 400;
+  --mw-weight-label: 600;  // eyebrows, buttons, nav
+  --mw-leading-tight: 1.1;
+  --mw-leading-body: 1.65;
+  --mw-tracking-label: 0.22em;
+
+  // ---------- Spacing & layout ----------
+  --mw-space-2xs: 0.25rem;  // 4
+  --mw-space-xs: 0.5rem;    // 8
+  --mw-space-sm: 0.75rem;   // 12
+  --mw-space-md: 1rem;      // 16
+  --mw-space-lg: 1.5rem;    // 24
+  --mw-space-xl: 2.5rem;    // 40
+  --mw-space-2xl: 4rem;     // 64
+  --mw-space-3xl: 6rem;     // 96
+  --mw-section-y: clamp(5rem, 3rem + 6vw, 7rem);
+  --mw-container-max: 1200px;
+  --mw-gutter: clamp(1rem, 4vw, 2rem);
+
+  // ---------- Details ----------
+  --mw-radius-sm: 4px;   // buttons, inputs
+  --mw-radius-md: 8px;   // cards, images
+  --mw-shadow-sm: 0 1px 2px rgb(30 27 24 / 0.06);
+  --mw-shadow-md: 0 8px 24px rgb(30 27 24 / 0.08);
+  --mw-duration-fast: 150ms;
+  --mw-duration-slow: 600ms;
+  --mw-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --mw-z-header: 100;
+  --mw-z-overlay: 1000;
+}
+
+// Dark sections (CTA, footer variants…): flip the colours locally.
+// Usage: <section class="mw-theme-dark">
+.mw-theme-dark {
+  --mw-color-bg: #1E1B18;
+  --mw-color-ink: #F7F3EE;
+  --mw-color-ink-muted: #D8CFC4;
+  --mw-color-focus: #F7F3EE;
+  --mw-color-accent-text: #C2A57F;   // lighter gold for text on off-black — 7.33:1 (the light-background gold would be only 3.02:1)
+  background-color: var(--mw-color-bg);
+  color: var(--mw-color-ink);
+}

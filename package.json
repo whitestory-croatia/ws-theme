@@ -1,0 +1,16 @@
+{
+  "name": "@white-story/theme",
+  "version": "1.0.0",
+  "description": "White Story shared theme: design tokens, base styles and self-hosted fonts.",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": ["src"],
+  "exports": {
+    ".": "./src/index.scss",
+    "./*": "./src/*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whitestory-croatia/ws-theme.git"
+  }
+}

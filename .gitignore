@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets (the theme should never need any)
+.env
+.env.*
+
+# Logs & OS / editor noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

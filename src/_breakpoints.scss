@@ -1,0 +1,25 @@
+// Breakpoints live in SCSS, not CSS variables:
+// media queries can't read var(--...).
+// Mobile-first: write phone styles plainly, add larger screens with mw-from().
+@use 'sass:map';
+
+$mw-breakpoints: (
+  tablet: 768px,
+  desktop: 1024px,
+  wide: 1440px,
+);
+
+// From this width UP:   @include mw-from(tablet) { ... }
+@mixin mw-from($name) {
+  @media (min-width: map.get($mw-breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Below this width:     @include mw-until(desktop) { ... }
+// (- 0.02px so it never overlaps with mw-from at the exact breakpoint)
+@mixin mw-until($name) {
+  @media (max-width: map.get($mw-breakpoints, $name) - 0.02px) {
+    @content;
+  }
+}

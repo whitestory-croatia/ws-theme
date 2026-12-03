@@ -1,0 +1,132 @@
+// Base styles shared by every White Story site.
+// Element-level only (html, body, headings, links, focus…): no component classes here.
+// Components live in each project.
+
+// ---------- Modern reset (small, opinionated) ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--mw-color-bg);
+  color: var(--mw-color-ink);
+  font-family: var(--mw-font-body);
+  font-size: var(--mw-text-base);
+  font-weight: var(--mw-weight-body);
+  line-height: var(--mw-leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+// ---------- Typography ----------
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--mw-font-display);
+  font-weight: 400;
+  line-height: var(--mw-leading-tight);
+  text-wrap: balance; // nicer line breaks in headings
+}
+
+h2 {
+  font-size: var(--mw-text-3xl);
+}
+
+h3 {
+  font-size: var(--mw-text-xl);
+}
+
+p {
+  text-wrap: pretty; // avoids single-word last lines
+}
+
+a {
+  color: var(--mw-color-accent-text);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+::selection {
+  background-color: var(--mw-color-accent);
+  color: var(--mw-color-on-accent);
+}
+
+// ---------- Focus (keyboard users) ----------
+// Only keyboard focus gets the ring (:focus-visible), mouse clicks don't.
+:focus-visible {
+  outline: 2px solid var(--mw-color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// ---------- Reduced motion ----------
+// Respect the visitor's OS setting: no smooth scrolling, near-instant animations.
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// ---------- Accessibility helper ----------
+// Visually hidden but read by screen readers (e.g. extra context for icon links).
+.mw-visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,10 @@
+// @white-story/theme — entry point.
+// In a project's global stylesheet:
+//   @use '@white-story/theme';
+// Breakpoint mixins in any component stylesheet:
+//   @use '@white-story/theme/_breakpoints.scss' as bp;
+//   .x { @include bp.mw-from(tablet) { ... } }
+
+@use 'fonts';
+@use 'tokens';
+@use 'base';
